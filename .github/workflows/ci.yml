@@ -23,9 +23,6 @@ jobs:
       - name: install linter
         run: npm install eslint --save-dev
         
-      - name: Setup ESLint
-        run: npm init @eslint/config@latest
-        
       - name: Run linters
         run: npm run lint
         
