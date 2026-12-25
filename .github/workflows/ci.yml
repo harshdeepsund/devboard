@@ -6,7 +6,25 @@ on:
     branches: [master]
 
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v7
+        
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          
+      - name: installing nodejs dependencies
+        run: npm ci
+        
+      - name: Run linters
+        run: npm run lint
+        
   build-and-push:
+    needs: [code-lint]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout/Clone the code
@@ -17,6 +35,7 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+          
       - name: Docker build and push
         uses: docker/build-push-action@v7
         with:
