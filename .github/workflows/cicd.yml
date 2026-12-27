@@ -30,6 +30,11 @@ jobs:
           npm run build
         working-directory: frontend
 
+      - name: Debug OIDC token claims
+        run: |
+          TOKEN=$(curl -sH "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://amazonaws.com" | jq -r '.value')
+          echo $TOKEN | cut -d '.' -f2 | base64 -d 2>/dev/null || true
+
       - name: Configure aws credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
