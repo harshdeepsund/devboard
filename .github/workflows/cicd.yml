@@ -106,7 +106,8 @@ jobs:
           docker push $ECR_REGISTRY/backend:$IMAGE_TAG
 
       - name: Download task definition
-        run: aws ecs describe-task-definition --task-definition backend-task-definition --query taskDefinition > task-def.json
+        run: aws ecs describe-task-definition --task-definition backend-task-definitions --query taskDefinition > task-def.json
+
 
       - name: Fill in the new image ID in the Amazon ECS task definition
         id: task-def
