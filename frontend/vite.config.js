@@ -20,7 +20,7 @@ export default defineConfig({
       },
     },
   },
-  preview: {
+  preview: { 
     proxy: {
       '/api': {
         // `backend` is the compose service name; 8080 is its container port and
